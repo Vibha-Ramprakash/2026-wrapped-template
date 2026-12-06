@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 Wrapped · storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;color:#eee;font:500 14px/1.4 Inter,system-ui,sans-serif}
+#app{display:grid;grid-template-columns:1fr 290px;grid-template-rows:1fr auto;height:100vh}
+#view{position:relative;overflow:hidden;display:grid;place-items:center}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;background:#000;overflow:hidden}
+.lyr{position:absolute;inset:0}
+.panel{position:absolute;top:0;height:100%;overflow:hidden}
+.panel video,.panel img{width:100%;height:100%;object-fit:cover;display:block}
+#title{display:flex;align-items:center;justify-content:center;gap:.25em;color:#fff;font:700 64px/1 Inter;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+#title b{font:400 520px/0.9 Anton;color:#C8102E;letter-spacing:-.01em;text-shadow:none}
+#month{position:absolute;white-space:nowrap;overflow:hidden;text-transform:uppercase;cursor:grab;user-select:none}
+#month span{display:block}
+#month.onclip{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#month.ongrid{color:#111;text-shadow:0 0 10px #fff,0 0 22px #fff}
+#grid{background:#fff;color:#111;font-family:Inter,system-ui,sans-serif}
+#grid .hd{display:flex;align-items:center;gap:6%;padding:6% 5% 3%}
+#grid .av{border-radius:50%;background:#ddd center/cover;flex:none}
+#grid .stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+#grid .stats b{display:block;font-weight:800}
+#grid .bio{padding:0 5%}
+#grid .bio b{font-weight:700}
+#grid .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:4%}
+#grid .tiles div{aspect-ratio:4/5;background:#eee center/cover;opacity:0;transform:scale(.85);transition:opacity .18s,transform .18s}
+#grid .tiles div.on{opacity:1;transform:none}
+#end{background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+#end .cta{font:700 46px/1.3 Inter;margin-bottom:60px;padding:0 6%}
+#end .cta em{font-style:normal;background:#C8102E;padding:0 .3em;border-radius:.2em}
+#end .ty{font:400 300px/0.9 Anton;color:#C8102E}
+#bar{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1a1a1a;border-top:1px solid #2a2a2a}
+#bar button,#side button{background:#2b2b2b;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px Inter;cursor:pointer}
+#bar input{flex:1}
+#side{padding:16px;background:#161616;border-left:1px solid #2a2a2a;overflow:auto}
+#side h3{font:800 12px Inter;letter-spacing:.14em;color:#aaa;margin:6px 0 12px}
+#side label{display:grid;grid-template-columns:70px 1fr 40px;align-items:center;gap:8px;margin:10px 0}
+#side select{width:100%;background:#222;color:#fff;border:1px solid #333;border-radius:6px;padding:6px}
+#side p{color:#999;font-size:13px}
+body.still #app{display:block}body.still #stage{position:fixed;left:0;top:0;transform:none!important}body.still #bar,body.still #side{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="view"><div id="stage">
+    <div id="media" class="lyr"></div>
+    <div id="grid" class="lyr"></div>
+    <div id="title" class="lyr"><span>My</span><b>2026</b><span>Wrapped</span></div>
+    <div id="end" class="lyr"><div class="cta"></div><div class="ty">THANK YOU</div></div>
+    <div id="month"><span></span></div>
+  </div></div>
+  <aside id="side">
+    <h3>MONTH TEXT</h3>
+    <label>Font <select id="mF" style="grid-column:2/4">
+      <option value='Inter,system-ui,sans-serif'>Inter</option>
+      <option value='-apple-system,"Helvetica Neue",Arial,sans-serif'>Helvetica</option>
+      <option value='Anton,Impact,sans-serif'>Anton</option>
+      <option value='"Avenir Next",Avenir,sans-serif'>Avenir</option>
+      <option value='Georgia,serif'>Georgia</option>
+      <option value='"Courier New",monospace'>Courier</option></select></label>
+    <label>Weight <input id="mW" type="range" min="100" max="900" step="100"><b id="mWv"></b></label>
+    <label>Size <input id="mS" type="range" min="16" max="180"><b id="mSv"></b></label>
+    <label>Spacing <input id="mL" type="range" min="-4" max="30" step="0.5"><b id="mLv"></b></label>
+    <label>Up/down <input id="mY" type="range" min="0" max="1900"><b id="mYv"></b></label>
+    <p>Same place and style for every month. You can also drag the month on the video.</p>
+    <button id="copy">Copy settings for Claude</button>
+    <p id="msg"></p>
+  </aside>
+  <div id="bar"><button id="play">▶ Play</button><input id="scrub" type="range" min="0" step="0.01" value="0"><span id="time">0.00</span></div>
+</div>
+<script>
+/* Starter "2026 Wrapped" board · free template by @vibha.in.progress
+   Reads wrapped.json (see wrapped.example.json). Open through a local server. */
+const Q = new URLSearchParams(location.search), STILL = Q.has('still');
+if (STILL) document.body.classList.add('still');
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const $ = id => document.getElementById(id), stage = $('stage');
+let D, W, H, DUR, t = +(Q.get('t') || 0), playing = false, song, MS, vids = {};
+
+const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const fmt = n => n >= 100000 ? Math.round(n/1000)+'K' : n >= 10000 ? (n/1000).toFixed(1).replace('.0','')+'K' : n.toLocaleString('en-US');
+
+async function boot(){
+  D = await (await fetch(Q.get('data') || 'wrapped.json', {cache:'no-store'})).json();
+  const L = (Q.get('o') || D.format) === 'landscape';
+  [W, H] = L ? [1920, 1080] : [1080, 1920];
+  stage.style.width = W+'px'; stage.style.height = H+'px';
+  D.shots.forEach((s, i) => s.end = i < D.shots.length - 1 ? D.shots[i+1].t : D.duration);
+  DUR = D.duration;
+  if (D.title) $('title').innerHTML = `<span>${D.title[0]}</span><b>${D.title[1]}</b><span>${D.title[2]}</span>`;
+  if (!L){ $('title').style.flexDirection = 'column'; $('title').querySelector('b').style.fontSize = '560px'; }
+  $('end').querySelector('.cta').innerHTML = D.cta || '';
+  buildGrid(L);
+  for (const s of D.shots) for (const m of (s.media || [])) if (/\.(mp4|mov|m4v|webm)$/i.test(m) && !vids[m]){
+    const v = document.createElement('video'); v.src = m; v.muted = true; v.playsInline = true; v.preload = 'auto'; vids[m] = v; }
+  MS = Object.assign({f:'Inter,system-ui,sans-serif', w:600, fs: L ? 46 : 64, ls:4, x: W/2, y: L ? 60 : 240},
+    D.monthStyle || {}, STILL ? {} : JSON.parse(localStorage.getItem('wrapped-month') || '{}'));
+  if (!STILL){
+    song = new Audio(D.song); song.preload = 'auto';
+    $('scrub').max = DUR; wireUI(); fit(); addEventListener('resize', fit);
+    requestAnimationFrame(loop);
+  }
+  render(); window.READY = true;
+}
+
+function buildGrid(L){
+  const g = $('grid'), P = D.profile || {}, sc = L ? 0.62 : 1;
+  g.innerHTML = `<div class="hd"><div class="av" style="width:${190*sc}px;height:${190*sc}px;background-image:url('${P.avatar||''}')"></div>
+   <div class="stats" style="font-size:${34*sc}px"><div><b id="gP">0</b>posts</div><div><b id="gF">0</b>followers</div><div><b>${P.following||0}</b>following</div></div></div>
+   <div class="bio" style="font-size:${30*sc}px"><b>${P.name||''}</b><br>${P.bio||''}</div>
+   <div class="tiles">${(D.tiles||[]).map(u => `<div style="background-image:url('${u}')"></div>`).join('')}</div>`;
+  if (L){ g.style.width = '760px'; g.style.left = '580px'; g.style.right = 'auto'; g.style.paddingTop = '120px'; }
+}
+
+function shotAt(tt){ let s = D.shots[0]; for (const x of D.shots) if (x.t <= tt) s = x; return s; }
+
+function render(){
+  const s = shotAt(t), k = s.kind, L = W > H, p = (t - s.t) / Math.max(.01, s.end - s.t);
+  $('title').style.display = k === 'title' ? 'flex' : 'none';
+  $('grid').style.display = k === 'grid' ? 'block' : 'none';
+  $('end').style.display = k === 'end' ? 'flex' : 'none';
+  // media: one full frame in portrait, up to three side-by-side panels in landscape
+  const md = $('media'), want = k === 'grid' || k === 'end' ? [] : (s.media || []).slice(0, L ? 3 : 1);
+  const key = s.t + '|' + want.join(',');
+  if (md.dataset.key !== key){
+    md.dataset.key = key; md.innerHTML = '';
+    want.forEach((m, i) => {
+      const pn = document.createElement('div'); pn.className = 'panel';
+      pn.style.left = (100 / want.length * i) + '%'; pn.style.width = (100 / want.length) + '%';
+      const el = vids[m] || Object.assign(document.createElement('img'), {src: m});
+      if (el.tagName === 'VIDEO' && playing) el.play().catch(() => {});
+      pn.appendChild(el); md.appendChild(pn);
+    });
+  }
+  [...md.querySelectorAll('.panel')].forEach((pn, i) => {
+    const el = pn.firstChild, inn = (s.in || [])[i] || 0;
+    if (el.tagName === 'VIDEO'){ const want = inn + (t - s.t); if (!playing || Math.abs(el.currentTime - want) > .3) el.currentTime = want; }
+    else el.style.transform = `scale(${1 + .06 * p})`;
+  });
+  if (k === 'grid'){
+    const tiles = [...document.querySelectorAll('#grid .tiles div')], a = s.tilesFrom || 0, b = s.tilesTo ?? tiles.length;
+    const n = Math.round(a + (b - a) * Math.min(1, p * 1.25));
+    tiles.forEach((d, i) => d.classList.toggle('on', i < n));
+    $('gP').textContent = Math.round((s.posts?.[0] ?? 0) + ((s.posts?.[1] ?? 0) - (s.posts?.[0] ?? 0)) * ease(p));
+    $('gF').textContent = fmt(Math.round((s.followers?.[0] ?? 0) + ((s.followers?.[1] ?? 0) - (s.followers?.[0] ?? 0)) * ease(p)));
+  }
+  renderMonth(s);
+}
+
+function monthAt(tt){ const s = shotAt(tt); return s.kind === 'title' || s.kind === 'end' ? null : s.month; }
+function renderMonth(s){
+  const el = $('month'), sp = el.firstChild, m = monthAt(t);
+  el.style.display = m == null ? 'none' : 'block';
+  if (m == null) return;
+  Object.assign(el.style, {font:`${MS.w} ${MS.fs}px/1.2 ${MS.f}`, letterSpacing: MS.ls+'px', left: MS.x+'px', top: MS.y+'px', transform:'translateX(-50%)'});
+  el.className = s.kind === 'grid' ? 'ongrid' : 'onclip';
+  // roll: the new month slides up into place over 0.22 s
+  const prev = monthAt(Math.max(0, t - .22)), since = (() => { let a = t; while (a > t - .22 && monthAt(a - .02) === m) a -= .02; return t - a; })();
+  sp.textContent = MONTHS[m];
+  const r = prev !== m && since < .22 ? 1 - ease(since / .22) : 0;
+  sp.style.transform = `translateY(${r * 100}%)`; sp.style.opacity = 1 - r;
+}
+
+function loop(){
+  requestAnimationFrame(loop);
+  if (playing){ t = song.currentTime - (D.songStart || 0); if (t >= DUR){ pause(); t = DUR - .01; } }
+  try{ render(); }catch(e){ console.error(e); }
+  $('scrub').value = t; $('time').textContent = t.toFixed(2);
+}
+function play(){ playing = true; song.currentTime = t + (D.songStart || 0); song.play(); Object.values(vids).forEach(v => v.isConnected && v.play().catch(() => {})); $('play').textContent = '❚❚ Pause'; }
+function pause(){ playing = false; song.pause(); Object.values(vids).forEach(v => v.pause()); $('play').textContent = '▶ Play'; }
+function fit(){ const v = $('view'), k = Math.min(v.clientWidth / W, v.clientHeight / H) * .96;
+  stage.style.transform = `translate(${(v.clientWidth - W*k)/2}px,${(v.clientHeight - H*k)/2}px) scale(${k})`; stage.dataset.k = k; }
+
+function wireUI(){
+  $('play').onclick = () => playing ? pause() : play();
+  $('scrub').oninput = e => { pause(); t = +e.target.value; };
+  const set = (k, v) => { MS[k] = v; localStorage.setItem('wrapped-month', JSON.stringify(MS)); syncUI(); };
+  const syncUI = () => { $('mF').value = MS.f; for (const [id, k] of [['mW','w'],['mS','fs'],['mL','ls'],['mY','y']]){ $(id).value = MS[k]; $(id+'v').textContent = Math.round(MS[k]*10)/10; } $('mY').max = H; };
+  $('mF').onchange = e => set('f', e.target.value);
+  $('mW').oninput = e => set('w', +e.target.value);
+  $('mS').oninput = e => set('fs', +e.target.value);
+  $('mL').oninput = e => set('ls', +e.target.value);
+  $('mY').oninput = e => set('y', +e.target.value);
+  $('copy').onclick = () => { navigator.clipboard.writeText(`Save this as "monthStyle" in wrapped.json: ${JSON.stringify(MS)}`); $('msg').textContent = 'Copied. Paste it to Claude before you render.'; };
+  let drag = null;
+  $('month').onpointerdown = e => { pause(); drag = {x: e.clientX, y: e.clientY, x0: MS.x, y0: MS.y}; e.target.setPointerCapture(e.pointerId); };
+  $('month').onpointermove = e => { if (!drag) return; const k = +stage.dataset.k; MS.x = drag.x0 + (e.clientX - drag.x)/k; MS.y = drag.y0 + (e.clientY - drag.y)/k; };
+  $('month').onpointerup = () => { if (drag){ drag = null; set('x', MS.x); } };
+  syncUI();
+}
+
+/* used by render.mjs: jump to a time and wait for every visible video to land on its frame */
+window.seekTo = async tt => {
+  t = tt; render();
+  const vs = [...document.querySelectorAll('#media video')];
+  await Promise.all(vs.map(v => new Promise(res => { const ok = () => v.readyState >= 2 && !v.seeking; if (ok()) return res();
+    const to = setTimeout(res, 4000); const h = () => { if (ok()){ clearTimeout(to); res(); } }; v.addEventListener('seeked', h); v.addEventListener('loadeddata', h); })));
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+};
+boot();
+</script>
+</body>
+</html>

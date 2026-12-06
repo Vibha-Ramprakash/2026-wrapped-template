@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 2026 Wrapped · free Claude template</title>
+<meta name="description" content="A free Claude template for a 2026 Wrapped year-in-review reel: your photos sorted by month, cut to the beat, with a profile that fills up to your real follower milestones. Portrait and landscape.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F1F0EB;--card:#FBFBF8;--ink:#111;--soft:#5d5a55;--line:#dcd9d0;--hop:#E3000F;--lemon:#EEF700;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ background-image:linear-gradient(rgba(0,0,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.045) 1px,transparent 1px);background-size:44px 44px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 70px}
+header{padding:44px 0 10px}
+.tag{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:99px;padding:7px 12px;background:var(--card)}
+h1{font:900 clamp(38px,9.5vw,68px)/.98 Montserrat;letter-spacing:-.035em;margin:18px 0 12px}
+h1 em{font:italic 600 1em "Playfair Display",serif;color:var(--hop);letter-spacing:-.01em}
+.lede{font-size:19px;color:var(--soft);margin:0 0 6px}
+mark{background:linear-gradient(180deg,transparent 55%,var(--lemon) 55%);color:inherit;padding:0 2px}
+figure{margin:24px 0}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1.5px solid #2a2a2a;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row figure{margin:6px 0}
+.row img{border-radius:10px}
+h2{font:900 clamp(28px,6vw,40px)/1.05 Montserrat;letter-spacing:-.03em;margin:56px 0 8px}
+h2 .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;font-size:22px;margin-right:10px;vertical-align:4px}
+p{margin:10px 0}
+.rule{background:var(--card);border:1.5px solid #2a2a2a;border-radius:16px;padding:20px;margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule div{border-radius:12px;padding:14px}
+.rule .face{background:#2a1b14;color:#f6ebe2}
+.rule .pap{background:var(--paper);border:1.5px dashed #2a2a2a}
+.rule b{display:block;font-weight:900;font-size:19px;margin-bottom:4px}
+.rule span{font-size:15px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1.5px solid #2a2a2a;border-radius:14px;overflow:hidden;font-size:15px;margin:16px 0}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:800 12px/1.2 Montserrat;letter-spacing:.08em;text-transform:uppercase;background:#eceae3}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800;white-space:nowrap}
+.pill{display:inline-block;font:800 11px/1 Montserrat;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:99px}
+.pf{background:#2a1b14;color:#f6ebe2}.pp{background:var(--paper);border:1.2px dashed #2a2a2a}
+ul.nums{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+ul.nums li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+ul.nums b{display:block}
+ul.nums span{font-size:15px;color:var(--soft)}
+.prompt{position:relative;background:#141414;color:#f3f1ea;border-radius:14px;padding:46px 16px 16px;margin:14px 0 6px;font:500 14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.prompt::before{content:"Copy-paste into Claude";position:absolute;left:16px;top:15px;font:800 11px/1 Montserrat;letter-spacing:.09em;text-transform:uppercase;color:var(--lemon)}
+.copy{position:absolute;right:10px;top:9px;border:0;border-radius:99px;background:var(--lemon);color:#111;font:800 13px/1 Montserrat;padding:9px 13px;cursor:pointer}
+.small{font-size:14px;color:var(--soft)}
+.honest{background:var(--ink);color:#fff;border-radius:16px;padding:22px 20px;margin:48px 0 14px}
+.honest b{color:var(--lemon)}
+.cta{background:var(--card);border:2.5px solid var(--hop);border-radius:18px;padding:24px 20px;margin:16px 0;box-shadow:0 10px 0 rgba(227,0,15,.12)}
+.cta h3{font:900 26px/1.1 Montserrat;letter-spacing:-.02em;margin:0 0 8px}
+.cta ul{margin:8px 0 16px;padding-left:20px}
+.btn{display:inline-block;text-decoration:none;font:800 17px/1 Montserrat;padding:16px 22px;border-radius:99px;margin:4px 0}
+.btn.red{background:var(--hop);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.wl{background:#fff5f5;border:1.5px dashed var(--hop);border-radius:18px;padding:20px;margin:16px 0}
+.wl h3{font:900 22px/1.15 Montserrat;margin:0 0 6px}
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:40px}
+@media(max-width:520px){.rule{grid-template-columns:1fr}td:first-child{white-space:normal}}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.row4 figure{margin:6px 0}.row4 img{border-radius:10px}@media(max-width:520px){.row4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <span class="tag">Free template · by @vibha.in.progress</span>
+ <h1>My 2026 <em>Wrapped</em></h1>
+ <p class="lede">Hey! This is the free starter template for my 100K thank-you reel. You give Claude your year of photos and a song. It finds the best moment from each month, cuts it to the beat, and fills your profile up to your <mark>real</mark> follower milestones.</p>
+</header>
+
+<div class="row4">
+ <figure><img src="img/p-title.jpg" alt="My 2026 Wrapped title card"><figcaption>The title</figcaption></figure>
+ <figure><img src="img/p-month.jpg" alt="A clip with the month tag"><figcaption>The month tag</figcaption></figure>
+ <figure><img src="img/p-grid.jpg" alt="The profile grid at 100K"><figcaption>The profile fill</figcaption></figure>
+ <figure><img src="img/p-end.jpg" alt="Thank you end card"><figcaption>The thank you</figcaption></figure>
+</div>
+
+<h2><span class="n">1</span>How the edit works</h2>
+<p>The whole reel is one idea: <b>your year, told by your profile</b>. It switches between two things, always on the beat:</p>
+<div class="rule">
+ <div class="face"><b>Your life</b><span>One moment per month: trips, work, food, the big days. One to two beats each. A white month tag sits on top and rolls to the next month.</span></div>
+ <div class="pap"><b>Your profile</b><span>A clean profile page that fills up tile by tile. Followers count up from one real milestone to the next.</span></div>
+</div>
+<p>It starts on a big <b>MY 2026 WRAPPED</b> title, and ends on <b>THANK YOU</b> with your comment line. That's it. The beat does the heavy lifting.</p>
+
+<h2><span class="n">2</span>What's inside</h2>
+<ul class="nums">
+ <li><b>The Claude skill</b><span>Step-by-step instructions Claude follows: sort your photos by month, look at each month, pick the moments, find the beat, build the edit.</span></li>
+ <li><b>The storyboard</b><span>Plays your edit with the song in your browser. Sliders for the month text: font, weight, size, spacing, position. Drag it anywhere.</span></li>
+ <li><b>The profile fill</b><span>Your posts, followers and grid, counting up month by month.</span></li>
+ <li><b>Split panels for landscape</b><span>Three phone videos side by side, so vertical clips look great in a wide 16:9 frame.</span></li>
+ <li><b>The beat finder + the render</b><span>Finds the beats in your song, then renders a clean mp4 in portrait or landscape.</span></li>
+</ul>
+
+<h2><span class="n">3</span>Before you start</h2>
+<table>
+ <tr><th>You need</th><th>How</th></tr>
+ <tr><td>Your year in a folder</td><td><b>iPhone/Mac:</b> Photos → select your favourites → File → Export → Export Unmodified Original.<br><b>Google Photos:</b> select photos → Download (or Google Takeout for the whole year).<br><b>Android:</b> copy your Camera folder to your laptop.</td></tr>
+ <tr><td>A song</td><td>Any mp3. Note where the good part starts (like "from 1:45"). You can mute it on Instagram later and add the trending sound.</td></tr>
+ <tr><td>Your real milestones</td><td>Followers at a few points in the year, from Insights or old screenshots. <b>Only real numbers.</b></td></tr>
+ <tr><td>Your profile bits</td><td>Your profile photo, name, bio line, and 9 to 15 post covers (screenshots are fine).</td></tr>
+ <tr><td>Claude Code</td><td>On your laptop. It's what lets Claude open your photo folder and render the video.</td></tr>
+</table>
+
+<h2><span class="n">4</span>Your copy-paste prompt</h2>
+<p>Open Claude Code and paste this. Claude installs the template, asks you for the bits above, then shows you its picks before building anything.</p>
+<div class="prompt"><button class="copy">Copy</button>Install the "wrapped" skill from https://github.com/Vibha-Ramprakash/2026-wrapped-template (copy its wrapped folder to ~/.claude/skills/wrapped). Then make my 2026 wrapped:
+- Format: [portrait for Reels / landscape for YouTube]
+- My photos and videos are in: [folder path]
+- Song: [file path], start at [1:45]
+- My real follower milestones: [e.g. April 388, July 20K, December 100K]
+- My profile: [name], bio "[one line]", photo [path], post covers in [folder]
+- End card line: [e.g. Comment 2026 if you were here for it]
+Show me your picks for each month before you build it.</div>
+<p class="small">It drafts the edit. You check every pick and decide.</p>
+
+<h2><span class="n">5</span>The timing recipe</h2>
+<table>
+ <tr><th>Part</th><th>How long</th><th>What's on screen</th></tr>
+ <tr><td>Title</td><td>~2 bars</td><td>MY 2026 WRAPPED over your best opening shot</td></tr>
+ <tr><td>Profile grid</td><td>~1 bar</td><td>Starts empty, fills to your first milestone</td></tr>
+ <tr><td>Fast run</td><td>half beats</td><td>Early months, quick cuts, the month tag rolling</td></tr>
+ <tr><td>Month clips</td><td>1–2 beats</td><td>One real moment per month</td></tr>
+ <tr><td>Grids in between</td><td>~1 bar</td><td>Each one counts up to your next real milestone</td></tr>
+ <tr><td>The big one</td><td>on a strong beat</td><td>Your latest milestone lands, then THANK YOU + your comment line</td></tr>
+</table>
+<p><b>Golden rule:</b> pick moments where you look into the camera or turn to it. Staring into the distance reads as sad in a fast edit.</p>
+
+<div class="honest">
+ <p style="margin:0">Being honest with you: this starter gets you <b>the structure</b>, not the exact edit from my reel. That one has a colour grade matched per clip, the strip collages, the flip-card ending, a sound effects kit and frame-checked timing. It took a lot more polish, and <b>all of it is built into Hop</b>.</p>
+</div>
+
+<div class="cta">
+ <h3>Want the full edit, done for you?</h3>
+ <p style="margin:0 0 4px">Get <b>Hop Studio</b>. It's my complete editing setup, so Claude can edit your videos in this style and many more:</p>
+ <ul>
+  <li>300+ video effects and edit styles</li>
+  <li>The full storyboard studio: you talk, it edits, you approve</li>
+  <li>30 days of the Hop app free with every purchase</li>
+ </ul>
+ <a class="btn red" href="https://www.vibha.is/ai-video-studio?source=wrapped">Get Hop Studio · $89 🎬</a>
+</div>
+
+<div class="wl">
+ <h3>And join the Hop waitlist 🐇</h3>
+ <p style="margin:0 0 12px">Hop is the app version: film on your phone, and it edits in styles like this one. Waitlist gets in first, with 50% off at launch.</p>
+ <a class="btn ghost" href="https://hopstudio.app/waitlist">Join the Hop waitlist</a>
+</div>
+
+<footer>Free starter template by @vibha.in.progress · Made with Hop 🐇</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{const t=b.parentElement.cloneNode(true);t.querySelectorAll('button').forEach(n=>n.remove());navigator.clipboard.writeText(t.textContent.trim());b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)});
+</script>
+</body>
+</html>
